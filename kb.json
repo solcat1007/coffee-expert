@@ -1,6 +1,6 @@
 {
   "name": "咖啡冲煮诊断专家系统",
-  "description": "基于 MYCIN 置信度的冲煮参数推理 · 20+ 产生式规则",
+  "description": "基于 MYCIN 置信度的冲煮参数推理 · 26 条产生式规则",
   "version": "2.1",
   "author": "SOLCAT Expert Systems Lab",
   "rules": [
@@ -109,8 +109,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "CF-02"
+        "CF-02",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -205,8 +205,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "CF-04"
+        "CF-04",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -349,8 +349,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "CF-07"
+        "CF-07",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -404,8 +404,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "CF-08"
+        "CF-08",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -452,8 +452,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "CF-09"
+        "CF-09",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -500,8 +500,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "CF-10"
+        "CF-10",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -706,8 +706,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "CF-14"
+        "CF-14",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -802,8 +802,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "CF-16"
+        "CF-16",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -850,8 +850,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "CF-17"
+        "CF-17",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -946,8 +946,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "CF-19"
+        "CF-19",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -996,6 +996,274 @@
       "tags": [
         "快速建议",
         "CF-20"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-21",
+      "name": "意式流速过快",
+      "conditions": [
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "意式机",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "萃取时间",
+          "op": "<=",
+          "value": 20,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "意式萃取不足（流速过快）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:意式萃取不足（流速过快）",
+          "value": "意式萃取不足（流速过快）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-21",
+          "value": "意式以 25–30 秒出 25–30ml 为基准；若 20 秒内流完且味道尖酸稀薄，说明研磨过粗、粉量不足或存在通道效应：调细研磨 1–2 格、粉量提到 18g 并均匀布粉压平。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 31,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "CF-21"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-22",
+      "name": "意式流速过慢",
+      "conditions": [
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "意式机",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "萃取时间",
+          "op": ">=",
+          "value": 40,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "意式过萃（流速过慢）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:意式过萃（流速过慢）",
+          "value": "意式过萃（流速过慢）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-22",
+          "value": "意式超过 40 秒仍缓慢滴滤、口感焦苦干涩，是研磨过细或粉量过多导致过萃：调粗研磨、减少粉量或略降水温，把时间拉回 25–30 秒区间。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 31,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "CF-22"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-23",
+      "name": "深烘高温过萃",
+      "conditions": [
+        {
+          "key": "烘焙",
+          "op": "contains",
+          "value": "深烘",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "水温档",
+          "op": "==",
+          "value": "94-96℃",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "深烘豆高温过萃",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:深烘豆高温过萃",
+          "value": "深烘豆高温过萃",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-23",
+          "value": "深烘豆本就易溶出，配 94–96℃ 高温容易发苦发涩、甜感尽失：把水温降到 85–88℃，用中粗研磨并缩短萃取，突出焦糖与可可的醇厚甜感。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 28,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "CF-23",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-24",
+      "name": "摩卡壶焦苦",
+      "conditions": [
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "摩卡壶",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "研磨",
+          "op": "==",
+          "value": "细",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "摩卡壶焦苦",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:摩卡壶焦苦",
+          "value": "摩卡壶焦苦",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-24",
+          "value": "摩卡壶用细研磨易堵筛孔、受热不均产生焦苦味：改中细偏粗研磨、粉水比约 1:10，水开后转小火，咖啡涌出带金色泡沫即离火，必要时垫隔热垫防糊底。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "CF-24",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-25",
+      "name": "粉水比过浓",
+      "conditions": [
+        {
+          "key": "粉水比",
+          "op": "<=",
+          "value": 12,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "浓度过高需稀释",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:浓度过高需稀释",
+          "value": "浓度过高需稀释",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-25",
+          "value": "粉水比 1:10–1:12 属于高浓度（接近意式 / 冰拿铁基底），直接饮用会厚重逼仄：可兑热水或加冰稀释到 1:14–1:16，或改作奶咖基底使用。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.84,
+      "priority": 19,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "CF-25",
+        "快速建议"
       ],
       "fire_count": 0
     },
